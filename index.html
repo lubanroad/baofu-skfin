@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中華開發大樓 訂餐專頁｜飽福餐飲</title>
+<!--
+  ===========================================================================
+  飽福餐飲 — 大樓訂餐入口頁（範本：中華開發大樓）
+  使用方式：每棟複製一份，只改下面 <script id="CONFIG"> 區塊即可。
+  【請填入】= 上線前務必替換的欄位。
+  ===========================================================================
+-->
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#222;
+    --muted:#6b6b6b;
+    --line:#e7e3da;
+    --zhi:#3f7d52;      /* 知己知米：綠 */
+    --zhi-d:#2f5e3e;
+    --li:#b23b2e;       /* 李鴻記：紅 */
+    --li-d:#8a2c22;
+    --line-green:#06c755;/* LINE 綠 */
+    --warn:#9a6a00;
+    --warn-bg:#fff6e0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+  header{text-align:center;padding:14px 0 8px}
+  .brand{font-size:13px;letter-spacing:2px;color:var(--muted)}
+  h1{font-size:24px;margin:4px 0 2px}
+  .addr{font-size:13px;color:var(--muted)}
+  .banner{display:flex;gap:10px;align-items:center;background:var(--warn-bg);
+    color:var(--warn);border:1px solid #f0e3bd;border-radius:12px;
+    padding:12px 14px;margin:14px 0;font-size:14px;font-weight:600}
+  .banner .clock{font-size:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .card h2{font-size:18px;margin-bottom:4px}
+  .card .desc{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .btn{display:block;text-align:center;text-decoration:none;color:#fff;
+    font-size:17px;font-weight:700;padding:15px;border-radius:12px;
+    transition:transform .05s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-zhi{background:var(--zhi)} .btn-zhi:hover{background:var(--zhi-d)}
+  .btn-li{background:var(--li)} .btn-li:hover{background:var(--li-d)}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;
+    background:#eef3ee;color:var(--zhi-d);margin-left:6px;vertical-align:middle}
+  .tag-li{background:#f6e9e7;color:var(--li-d)}
+  .sec-title{font-size:15px;font-weight:700;margin:6px 0 10px;display:flex;
+    align-items:center;gap:8px}
+  .sec-title .dot{width:8px;height:8px;border-radius:50%;background:var(--zhi)}
+  ol.rules{list-style:none;counter-reset:r}
+  ol.rules li{counter-increment:r;position:relative;padding:8px 0 8px 34px;
+    font-size:14px;border-bottom:1px dashed var(--line)}
+  ol.rules li:last-child{border-bottom:none}
+  ol.rules li::before{content:counter(r);position:absolute;left:0;top:8px;
+    width:22px;height:22px;background:var(--zhi);color:#fff;border-radius:50%;
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .pickup{font-size:14px}
+  .pickup .row{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .pickup .row:last-child{border-bottom:none}
+  .pickup .k{flex:0 0 78px;color:var(--muted)}
+  .pickup .v{flex:1;font-weight:600}
+  .line-btn{display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--line-green);color:#fff;text-decoration:none;font-weight:700;
+    padding:14px;border-radius:12px;font-size:16px}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  details:last-of-type{border-bottom:none}
+  summary{font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋";color:var(--zhi);font-weight:700;margin-right:8px}
+  details[open] summary::before{content:"－"}
+  details p{font-size:13px;color:var(--muted);padding:8px 0 2px 22px}
+  footer{text-align:center;font-size:11px;color:#aaa;margin-top:24px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">飽福餐飲 ・ 大樓專屬訂餐</div>
+    <h1 id="bldgName">新光金融大樓</h1>
+    <div class="addr" id="bldgAddr">臺北市松山區東光里南京東路五段125號</div>
+  </header>
+
+  <div class="banner">
+    <span class="clock">⏰</span>
+    <span id="cutoffText">訂餐與付款截止：<b>前一天可預訂，當天 9:30 截止</b>，逾時恕不受理</span>
+  </div>
+
+  <!-- 品牌一：知己知米 -->
+  <div class="card">
+    <h2>知己知米私廚餐盒<span class="tag">健康餐盒</span></h2>
+    <p class="desc">均衡熱量・企業供餐首選</p>
+    <a class="btn btn-zhi" id="linkZhi" href="#" target="_blank" rel="noopener">前往知己知米訂餐 →</a>
+  </div>
+
+  <!-- 品牌二：李鴻記 -->
+  <div class="card">
+    <h2>李鴻記餐盒公司<span class="tag tag-li">傳統便當</span></h2>
+    <p class="desc">傳統好味・份量紮實</p>
+    <a class="btn btn-li" id="linkLi" href="#" target="_blank" rel="noopener">前往李鴻記訂餐 →</a>
+  </div>
+
+  <!-- 訂餐規則 -->
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span>訂餐規則</div>
+    <ol class="rules">
+      <li>選擇品牌後進入 iCHEF 點餐頁，<b>外送點請務必選「新光金融大樓」</b>，選錯將無法送達。</li>
+      <li>採<b>線上預先付款</b>（LINE Pay／信用卡），完成付款才算訂購成功。</li>
+      <li>可<b>前一天先預訂</b>，最晚至<b>當天 9:30 截止</b>，逾時系統將關閉。</li>
+      <li>退改規則：<b>當天 9:30 截單前</b>，可於該品牌 LINE@ 申請取消或更改；截單後恕無法異動。</li>
+    </ol>
+  </div>
+
+  <!-- 取餐方式 -->
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span>取餐方式</div>
+    <div class="pickup">
+      <div class="row"><span class="k">取餐地點</span><span class="v" id="pickupLoc">門口左手邊的外送桌上</span></div>
+      <div class="row"><span class="k">送達時間</span><span class="v" id="deliverTime">11:30 之前送達</span></div>
+      <div class="row"><span class="k">取餐時段</span><span class="v" id="pickupTime">11:30–12:00</span></div>
+      <div class="row"><span class="k">辨識方式</span><span class="v">餐袋上釘有訂單明細（姓名／品項），請自行核對取用</span></div>
+      <div class="row"><span class="k">溫馨提醒</span><span class="v">餐點常溫放置，請於取餐時段內儘速取用</span></div>
+    </div>
+  </div>
+
+  <!-- LINE@ 客服（兩品牌各自獨立帳號）-->
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span>有問題？找對應品牌客服</div>
+    <p class="desc" style="margin-bottom:12px">訂單、付款、取餐問題，請私訊「你下單的品牌」LINE@</p>
+    <a class="line-btn" id="lineZhi" href="#" target="_blank" rel="noopener" style="margin-bottom:10px">💬 知己知米 LINE@ 客服</a>
+    <a class="line-btn" id="lineLi" href="#" target="_blank" rel="noopener">💬 李鴻記 LINE@ 客服</a>
+  </div>
+
+  <!-- 常見問題 -->
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span>常見問題</div>
+    <details><summary>為什麼要先付款？</summary>
+      <p>線上預付可避免現場找零與收款糾紛，配送人員不收現金，取餐更快。</p></details>
+    <details><summary>兩個品牌可以一起結帳嗎？</summary>
+      <p>知己知米與李鴻記為各自獨立系統，需分別下單與付款，敬請見諒。</p></details>
+    <details><summary>沒收到餐／拿錯餐怎麼辦？</summary>
+      <p>請立即透過 LINE@ 客服聯絡，我們會儘速協助處理。</p></details>
+    <details><summary>可以指定送達時間嗎？</summary>
+      <p>每日為固定批次配送，時間如上方「取餐方式」所示，暫不接受個別指定。</p></details>
+  </div>
+
+  <footer>
+    飽福餐飲 BAOFU ・ 知己知米｜李鴻記<br>
+    本頁為「新光金融大樓」專屬訂餐入口
+  </footer>
+
+</div>
+
+<!-- =========================================================================
+     CONFIG：每棟只改這裡（其餘不用動）
+     ========================================================================= -->
+<script id="CONFIG">
+  const CONFIG = {
+    // 大樓資訊
+    buildingName: "新光金融大樓",
+    buildingAddr: "臺北市松山區東光里南京東路五段125號",
+
+    // 截單與取餐
+    cutoff:      "前一天可預訂，當天 9:30 截止",   // 顯示於上方橫幅
+    pickupLoc:   "門口左手邊的外送桌上",
+    deliverTime: "11:30 之前送達",
+    pickupTime:  "11:30–12:00",
+
+    // iCHEF 點餐連結（已帶 UTM，方便用 GA4 追蹤每棟成效）
+    linkZhi: "https://shop.ichefpos.com/store/j3LVSING/ordering?utm_source=entry&utm_medium=qr&utm_campaign=skfin",
+    linkLi:  "https://shop.ichefpos.com/store/Fy0w69An/ordering?utm_source=entry&utm_medium=qr&utm_campaign=skfin",
+
+    // LINE@（兩品牌各自獨立帳號）
+    lineZhi: "https://line.me/R/ti/p/@478bwqhr",   // 知己知米
+    lineLi:  "https://line.me/R/ti/p/@040gvtjv"    // 李鴻記
+  };
+
+  // 套用設定（不需修改）
+  document.getElementById("bldgName").textContent = CONFIG.buildingName;
+  document.getElementById("bldgAddr").textContent = CONFIG.buildingAddr;
+  document.getElementById("cutoffText").innerHTML =
+    "訂餐與付款截止：<b>" + CONFIG.cutoff + "</b>，逾時恕不受理";
+  document.getElementById("pickupLoc").textContent = CONFIG.pickupLoc;
+  document.getElementById("deliverTime").textContent = CONFIG.deliverTime;
+  document.getElementById("pickupTime").textContent = CONFIG.pickupTime;
+  document.getElementById("linkZhi").href = CONFIG.linkZhi;
+  document.getElementById("linkLi").href = CONFIG.linkLi;
+  document.getElementById("lineZhi").href = CONFIG.lineZhi;
+  document.getElementById("lineLi").href = CONFIG.lineLi;
+  document.title = CONFIG.buildingName + " 訂餐專頁｜飽福餐飲";
+</script>
+</body>
+</html>
